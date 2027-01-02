@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate and download QR codes easily with our free QR Code Generator.">
+    <title>QR Code Generator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>QR Code Generator</h1>
+        <p>Generate QR codes from text or URLs instantly.</p>
+
+        <section class="generator">
+            <label for="qr-input">Enter text or URL</label>
+            <textarea
+                id="qr-input"
+                placeholder="Enter your text or website URL..."
+            ></textarea>
+            <p id="status-message" role="status" aria-live="polite"></p>
+            <div class="customization">
+
+        <div class="option">
+            <label for="qr-size">QR Code Size</label>
+            <select id="qr-size">
+                <option value="128">Small (128 × 128)</option>
+                <option value="200" selected>Medium (200 × 200)</option>
+                <option value="256">Large (256 × 256)</option>
+                <option value="320">Extra Large (320 × 320)</option>
+            </select>
+        </div>
+
+    <div class="color-options">
+
+        <div class="option">
+            <label for="qr-color">QR Color</label>
+            <input type="color" id="qr-color" value="#172033">
+        </div>
+
+        <div class="option">
+            <label for="bg-color">Background Color</label>
+            <input type="color" id="bg-color" value="#ffffff">
+        </div>
+
+    </div>
+
+</div>
+
+            <div class="button-group">
+                <button id="generate-btn">Generate QR Code</button>
+                <button id="clear-btn" type="button">Clear</button>
+            </div>
+
+            <div id="qr-result">
+                <div id="qr-code"></div>
+
+                <button id="download-btn">Download QR Code</button>
+                <button id="copy-btn">Copy Text</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        <p>Enjoy using QR Code Generator!</p>
+        <span>Made with care by Shaidur Rahman Siam</span>
+        <small>© 2027 QR Code Generator. All rights reserved.</small>
+    </footer>
+
+    </main>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

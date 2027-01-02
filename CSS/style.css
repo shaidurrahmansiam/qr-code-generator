@@ -1,0 +1,403 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --dark: #111827;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+
+    background:
+        radial-gradient(circle at 15% 20%, #312e81 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #4338ca 0, transparent 35%),
+        #0f172a;
+
+    color: var(--dark);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 510px;
+    text-align: center;
+    animation: fadeIn 0.7s ease;
+}
+
+.container h1 {
+    color: var(--white);
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.container > p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   GENERATOR CARD
+========================= */
+
+.generator {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.25),
+        0 5px 15px rgba(0, 0, 0, 0.08);
+
+    text-align: left;
+}
+
+/* =========================
+   INPUT FIELD
+========================= */
+
+.generator label {
+    display: block;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+
+    padding: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+
+    background: #f8fafc;
+    color: #1e293b;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+textarea:focus {
+    background: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Status message */
+#status-message {
+    display: none;
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#status-message.error {
+    display: block;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+#status-message.success {
+    display: block;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+#status-message.info {
+    display: block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #4f46e5
+    );
+
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* =========================
+   QR RESULT
+========================= */
+
+#qr-result {
+    display: none;
+    margin-top: 28px;
+    padding-top: 26px;
+
+    border-top: 1px solid var(--border);
+    text-align: center;
+
+    animation: fadeIn 0.4s ease;
+}
+
+#qr-code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 220px;
+    padding: 15px;
+
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+#qr-code canvas,
+#qr-code img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Download button */
+
+#download-btn {
+    background: #111827;
+}
+
+#download-btn:hover {
+    background: #334155;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    margin-top: 28px;
+    text-align: center;
+    animation: pageEnter 0.8s ease-out both;
+    animation-delay: 0.2s;
+}
+
+.footer p {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.footer span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.footer small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* Button group */
+.button-group {
+    display: flex;
+    gap: 12px;
+}
+
+.button-group button {
+    flex: 1;
+}
+
+#clear-btn {
+    background: #c6d2f6;
+    color: #334155;
+}
+
+#clear-btn:hover {
+    background: #cbd5e1;
+    box-shadow: none;
+}
+
+#copy-btn {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+#copy-btn:hover {
+    background: #c7d2fe;
+    box-shadow: none;
+}
+
+@media (max-width: 400px) {
+    .button-group {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+
+/* =========================
+   QR CUSTOMIZATION
+========================= */
+
+.customization {
+    margin-top: 22px;
+}
+
+.option {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.option select {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.option select:focus {
+    border-color: #6366f1;
+}
+
+.color-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.option input[type="color"] {
+    width: 100%;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+@media (max-width: 380px) {
+    .color-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 22px 15px;
+    }
+
+    .container h1 {
+        letter-spacing: -1px;
+    }
+
+    .generator {
+        padding: 23px 19px;
+        border-radius: 18px;
+    }
+
+    textarea {
+        min-height: 110px;
+    }
+}

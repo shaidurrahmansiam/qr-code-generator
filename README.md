@@ -1,6 +1,8 @@
 # QR Code Generator
 
 
+🚀 **[Live Demo](https://shaidurrahmansiam.github.io/qr-code-generator/)**
+
 A simple, modern, and responsive QR Code Generator with customize QR color and background color.
 
 Generate QR codes from text or URLs, customize their appearance, and download them as PNG images.
